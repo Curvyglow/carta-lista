@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carta Lista</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Genera gratis tu carta de reclamación en España: vuelo retrasado, fianza del alquiler, baja de un servicio, devolución de compra online y renuncia voluntaria. Sin registro, todo en tu navegador.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: two-panel desk — form on the left, the letter as a sheet of paper on the right; stacks on phone */
+:root{
+  --bg:#eef1f4; --panel:#ffffff; --ink:#14202b; --muted:#5a6774; --line:#d5dbe2;
+  --accent:#1f4fd6; --accent-ink:#ffffff; --stamp:#c2361f; --paper:#ffffff; --paper-ink:#1b1b1b; --ok:#16794a; --soft:#e4eafb;
+  --f-display:"Archivo",system-ui,sans-serif; --f-body:"Archivo",system-ui,sans-serif;
+  --f-letter:"Newsreader",Georgia,"Times New Roman",serif; --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e141b; --panel:#16202a; --ink:#e7edf3; --muted:#9aa8b6; --line:#2a3846;
+  --accent:#7aa2ff; --accent-ink:#0b1220; --stamp:#ff7a5f; --paper:#f7f7f5; --paper-ink:#1b1b1b; --ok:#4fd49a; --soft:#1d2a44; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e141b; --panel:#16202a; --ink:#e7edf3; --muted:#9aa8b6; --line:#2a3846;
+  --accent:#7aa2ff; --accent-ink:#0b1220; --stamp:#ff7a5f; --paper:#f7f7f5; --paper-ink:#1b1b1b; --ok:#4fd49a; --soft:#1d2a44; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1200px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}
+.seal{width:44px;height:44px;border:2.5px solid var(--stamp);border-radius:50%;display:grid;place-items:center;color:var(--stamp);font:800 13px/1 var(--f-display);transform:rotate(-12deg);letter-spacing:.04em}
+h1{font:800 clamp(28px,4vw,40px)/1 var(--f-display);margin:0;letter-spacing:-.02em;text-wrap:balance}
+.tag{color:var(--muted);margin:4px 0 0;max-width:60ch}
+.trust{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 12px/1 var(--f-mono);padding:7px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--panel)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tab{font:600 14px/1 var(--f-body);padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tab:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.form{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.form h2{font:800 18px/1.2 var(--f-display);margin:0}
+.form .law{font:400 12px/1.4 var(--f-mono);color:var(--muted);margin:-8px 0 0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:480px){.row{grid-template-columns:1fr}}
+label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;min-width:0}
+label small{font-weight:400;color:var(--muted)}
+input,select,textarea{font:400 15px/1.3 var(--f-body);padding:10px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:70px;resize:vertical}
+.check{flex-direction:row;align-items:center;gap:8px;font-weight:400}
+.check input{width:auto}
+.result{border-radius:10px;padding:14px;background:var(--soft);display:flex;flex-direction:column;gap:4px}
+.result b{font:800 26px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.result span{font-size:13px;color:var(--muted)}
+.sheetcol{display:flex;flex-direction:column;gap:12px;min-width:0;position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px)}
+@media (max-width:860px){.sheetcol{position:static}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bar .hint{font-size:13px;color:var(--muted)}
+.btn{font:700 14px/1 var(--f-body);padding:12px 16px;border-radius:10px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.sheet{background:var(--paper);color:var(--paper-ink);border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 12px 32px rgba(20,32,43,.12);padding:clamp(20px,5vw,48px);font:400 16px/1.6 var(--f-letter);white-space:pre-wrap;word-wrap:break-word;min-height:420px;position:relative;overflow-x:auto}
+.sheet .ph{background:#fff2b3;border-radius:3px;padding:0 3px}
+.steps{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.steps h3{font:800 15px/1.2 var(--f-display);margin:0 0 8px}
+.steps ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.toast{font-size:13px;color:var(--ok);font-weight:600;min-height:1.2em}
+footer{margin-top:36px;color:var(--muted);font-size:12.5px;max-width:80ch;display:flex;flex-direction:column;gap:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="brand"><div class="seal">OK</div><h1>Carta Lista</h1></div>
+      <p class="tag">Escribe tu reclamación en dos minutos, con los artículos de ley que te amparan ya citados. Rellena los datos y copia la carta.</p>
+    </div>
+    <div class="trust"><span class="chip">Gratis</span><span class="chip">Sin registro</span><span class="chip">Tus datos no salen del navegador</span></div>
+  </header>
+
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+
+  <div class="grid">
+    <form class="form" id="form" autocomplete="on"></form>
+    <div class="sheetcol">
+      <div class="bar">
+        <span class="hint" id="hint">Los huecos en amarillo faltan por rellenar.</span>
+        <div style="display:flex;gap:8px">
+          <button class="btn ghost" type="button" id="reset">Vaciar datos</button>
+          <button class="btn" type="button" id="copy">Copiar carta</button>
+        </div>
+      </div>
+      <div class="toast" id="toast" role="status"></div>
+      <article class="sheet" id="sheet" aria-label="Vista previa de la carta"></article>
+      <section class="steps"><h3>Cómo enviarla</h3><ol id="steps"></ol></section>
+    </div>
+  </div>
+
+  <footer>
+    <p>Carta Lista genera modelos orientativos basados en la normativa española y europea vigente. No es asesoramiento jurídico. Si la cuantía es alta o el caso es complejo, consulta con una asociación de consumidores, la OMIC de tu ayuntamiento o un abogado.</p>
+    <p>Los datos que escribes se guardan solo en este navegador para que no los pierdas al recargar. Pulsa «Vaciar datos» para borrarlos.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+const today=()=>new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
+const common=[
+  {id:'nombre',label:'Tu nombre y apellidos',ph:'Lucía Martín Ruiz'},
+  {id:'dni',label:'DNI/NIE',ph:'12345678Z',half:true},
+  {id:'ciudad',label:'Ciudad desde la que escribes',ph:'Valencia',half:true},
+  {id:'direccion',label:'Tu dirección',ph:'C/ Mayor 12, 3ºB, 46001 Valencia'},
+  {id:'email',label:'Email o teléfono de contacto',ph:'lucia@correo.es'}
+];
+const T={
+ vuelo:{tab:'Vuelo retrasado o cancelado',title:'Compensación por vuelo',law:'Reglamento (CE) 261/2004 · STJUE Sturgeon (C-402/07)',
+  fields:[
+   {id:'aerolinea',label:'Aerolínea',ph:'Vueling Airlines S.A.'},
+   {id:'vuelo',label:'Número de vuelo',ph:'VY1234',half:true},
+   {id:'fecha',label:'Fecha del vuelo',type:'date',half:true},
+   {id:'origen',label:'Origen',ph:'Barcelona (BCN)',half:true},
+   {id:'destino',label:'Destino',ph:'Ámsterdam (AMS)',half:true},
+   {id:'reserva',label:'Código de reserva',ph:'X7K2LM',half:true},
+   {id:'km',label:'Distancia (km)',type:'number',ph:'1240',half:true,small:'Búscala como «distancia BCN AMS»'},
+   {id:'tipo',label:'Qué pasó',type:'select',opts:['Retraso de llegada','Cancelación','Denegación de embarque (overbooking)']},
+   {id:'horas',label:'Horas de retraso al llegar al destino',type:'number',ph:'4',half:true},
+   {id:'intra',label:'Vuelo dentro de la UE',type:'check',half:true},
+   ...common
+  ],
+  calc:d=>{const km=+d.km||0;let eur=0;if(km){eur=km<=1500?250:(km<=3500||d.intra?400:600)}
+    const ret=d.tipo==='Retraso de llegada'; const h=+d.horas||0;
+    if(ret&&d.horas!==''&&h<3) return {eur:0,txt:'Con menos de 3 horas de retraso en la llegada no hay compensación económica.'};
+    return {eur,txt:km?(km<=1500?'Vuelo de hasta 1.500 km':km<=3500||d.intra?'Vuelo de 1.500 a 3.500 km, o dentro de la UE':'Vuelo de más de 3.500 km fuera de la UE')+' · por pasajero':'Indica la distancia para calcularla'}},
+  letter:(d,c)=>`${d.nombre}\nDNI/NIE: ${d.dni}\n${d.direccion}\n${d.email}\n\nA la atención del Departamento de Atención al Cliente de ${d.aerolinea}\n\nEn ${d.ciudad}, a ${today()}\n\nAsunto: Reclamación de compensación según el Reglamento (CE) 261/2004. Vuelo ${d.vuelo} del ${d.fecha}\n\nMuy señores míos:\n\nEl ${d.fecha} tenía reservado el vuelo ${d.vuelo} de ${d.origen} a ${d.destino}, con código de reserva ${d.reserva}. ${d.tipo==='Cancelación'?'El vuelo fue cancelado sin que se me informara con al menos catorce días de antelación.':d.tipo==='Retraso de llegada'?`El vuelo llegó a su destino final con un retraso de ${d.horas} horas sobre la hora prevista.`:'Se me denegó el embarque contra mi voluntad pese a presentarme en tiempo y forma con mi tarjeta de embarque.'}\n\nDe acuerdo con los artículos 4, 5 y 7 del Reglamento (CE) 261/2004${d.tipo==='Retraso de llegada'?', y con la interpretación del Tribunal de Justicia de la Unión Europea en la sentencia Sturgeon (asuntos C-402/07 y C-432/07), que equipara a la cancelación los retrasos de tres horas o más en la llegada,':','} tengo derecho a una compensación de ${c.eur?c.eur+' euros':'[importe]'} por pasajero, al tratarse de un vuelo de ${d.km} km. Esta compensación es independiente del reembolso de los gastos de manutención y de los demás derechos de asistencia del artículo 9.\n\nNo me consta que la incidencia se deba a circunstancias extraordinarias que no hubieran podido evitarse aun tomando todas las medidas razonables. Si la compañía alega tal circunstancia, le ruego que me la acredite documentalmente.\n\nPor todo ello, SOLICITO que se me abone la cantidad de ${c.eur?c.eur+' euros':'[importe]'} en el plazo de quince días mediante transferencia bancaria a la cuenta que les facilitaré.\n\nSi no recibo respuesta satisfactoria en el plazo de un mes, presentaré reclamación ante la Agencia Estatal de Seguridad Aérea (AESA) y, en su caso, ejercitaré las acciones judiciales oportunas.\n\nAtentamente,\n\n\n${d.nombre}`,
+  steps:['Envíala por el formulario de reclamaciones de la aerolínea o por email y guarda el justificante.','Adjunta la tarjeta de embarque y la reserva.','Si en un mes no responden o lo rechazan, reclama gratis ante AESA (seguridadaerea.gob.es).','Tienes hasta 5 años para reclamar en España.']},
+ fianza:{tab:'Fianza del alquiler',title:'Devolución de la fianza',law:'Ley 29/1994 de Arrendamientos Urbanos, art. 36.4',
+  fields:[
+   {id:'casero',label:'Nombre del arrendador',ph:'Inmobiliaria Sol S.L. o nombre del propietario'},
+   {id:'vivienda',label:'Dirección de la vivienda alquilada',ph:'C/ Colón 8, 2º, 46004 Valencia'},
+   {id:'contrato',label:'Fecha del contrato',type:'date',half:true},
+   {id:'llaves',label:'Fecha de entrega de llaves',type:'date',half:true},
+   {id:'importe',label:'Importe de la fianza (€)',type:'number',ph:'900',half:true},
+   {id:'iban',label:'IBAN para la devolución',ph:'ES00 0000 0000 0000 0000 0000',half:true},
+   ...common
+  ],
+  calc:d=>{if(!d.llaves)return{eur:+d.importe||0,txt:'Plazo legal: 1 mes desde la entrega de llaves'};
+   const lim=new Date(d.llaves);lim.setMonth(lim.getMonth()+1);const late=new Date()>lim;
+   return{eur:+d.importe||0,txt:(late?'Plazo vencido el ':'Plazo legal hasta el ')+lim.toLocaleDateString('es-ES')+(late?'. Desde entonces genera interés legal.':'')}},
+  letter:(d,c)=>`${d.nombre}\nDNI/NIE: ${d.dni}\n${d.direccion}\n${d.email}\n\nA: ${d.casero}\n\nEn ${d.ciudad}, a ${today()}\n\nAsunto: Requerimiento de devolución de la fianza de la vivienda en ${d.vivienda}\n\nEstimado/a señor/a:\n\nComo arrendatario/a de la vivienda situada en ${d.vivienda}, según el contrato firmado el ${d.contrato}, le comunico que el ${d.llaves} le hice entrega de las llaves, quedando el contrato extinguido y la vivienda en buen estado de uso.\n\nEl artículo 36.4 de la Ley de Arrendamientos Urbanos establece que el saldo de la fianza debe restituirse al arrendatario al final del arriendo, y que transcurrido un mes desde la entrega de llaves sin haberse hecho efectiva la restitución, devengará el interés legal correspondiente.\n\nPor ello, le REQUIERO para que me devuelva la fianza de ${d.importe?d.importe+' euros':'[importe]'} en la cuenta ${d.iban} en el plazo de diez días naturales desde la recepción de esta carta. Si considera que existe algún daño que justifique una retención, le ruego que me lo comunique por escrito, detallado y con los justificantes de su coste.\n\nDe no recibir la devolución en ese plazo, me veré obligado/a a reclamarla judicialmente junto con los intereses legales, mediante el procedimiento monitorio o el que corresponda, con los gastos que ello conlleve.\n\nAtentamente,\n\n\n${d.nombre}`,
+  steps:['Envíala por burofax con acuse de recibo y certificación de contenido (Correos, unos 25 €), o por email si el contrato lo admite.','Guarda fotos del estado del piso del día que entregaste las llaves.','Si no paga, para importes de hasta 2.000 € puedes presentar un juicio monitorio sin abogado ni procurador.']},
+ baja:{tab:'Baja de un servicio',title:'Baja de contrato o suscripción',law:'RDL 1/2007 (Ley de Consumidores), arts. 62.3 y 62.4',
+  fields:[
+   {id:'empresa',label:'Empresa',ph:'Gimnasio FitCity S.L. / operadora de telefonía'},
+   {id:'servicio',label:'Servicio que quieres dar de baja',ph:'Abono mensual del gimnasio'},
+   {id:'cliente',label:'Nº de cliente o contrato',ph:'CL-558201',half:true},
+   {id:'efecto',label:'Fecha de baja deseada',type:'date',half:true},
+   ...common
+  ],
+  calc:()=>({eur:null,txt:'Deben tramitar la baja sin obstáculos y por el mismo medio por el que te diste de alta'}),
+  letter:d=>`${d.nombre}\nDNI/NIE: ${d.dni}\n${d.direccion}\n${d.email}\n\nA: ${d.empresa}\n\nEn ${d.ciudad}, a ${today()}\n\nAsunto: Solicitud de baja del servicio. Cliente/contrato nº ${d.cliente}\n\nMuy señores míos:\n\nPor medio de la presente les comunico mi voluntad de dar de baja el servicio «${d.servicio}» asociado al número de cliente/contrato ${d.cliente}, con efectos desde el ${d.efecto}.\n\nLes recuerdo que el artículo 62.3 del Real Decreto Legislativo 1/2007 prohíbe imponer obstáculos onerosos o desproporcionados al ejercicio de este derecho, y obliga a que la baja pueda hacerse por el mismo medio por el que se contrató. El artículo 62.4 impide además cobrar cantidades por servicios no prestados tras la baja.\n\nPor tanto, SOLICITO que tramiten la baja con efectos desde la fecha indicada, que no me giren ningún cargo posterior y que me envíen confirmación escrita de la baja con su número de referencia.\n\nSi se emitiera algún cargo posterior, procederé a su devolución bancaria y presentaré reclamación ante los servicios de consumo de mi comunidad autónoma.\n\nAtentamente,\n\n\n${d.nombre}`,
+  steps:['Envíala por email o por el área de cliente y pide el número de referencia de la baja.','Si no responden, usa un burofax: así tienes prueba de la fecha.','Si siguen cobrando, devuelve el recibo desde tu banco y reclama en la OMIC de tu ayuntamiento.']},
+ compra:{tab:'Devolver una compra online',title:'Derecho de desistimiento',law:'RDL 1/2007 (Ley de Consumidores), arts. 102 a 108',
+  fields:[
+   {id:'tienda',label:'Tienda',ph:'Tienda Online S.L.'},
+   {id:'producto',label:'Producto',ph:'Auriculares inalámbricos modelo X'},
+   {id:'pedido',label:'Nº de pedido',ph:'PED-30219',half:true},
+   {id:'recibido',label:'Fecha en que lo recibiste',type:'date',half:true},
+   {id:'importe',label:'Importe pagado (€)',type:'number',ph:'79.90',half:true},
+   ...common
+  ],
+  calc:d=>{if(!d.recibido)return{eur:+d.importe||0,txt:'Tienes 14 días naturales desde que recibes el producto'};
+   const lim=new Date(d.recibido);lim.setDate(lim.getDate()+14);const late=new Date()>lim;
+   return{eur:+d.importe||0,txt:late?'El plazo de 14 días venció el '+lim.toLocaleDateString('es-ES')+'. Solo cabría la garantía si está defectuoso.':'Puedes desistir hasta el '+lim.toLocaleDateString('es-ES')}},
+  letter:d=>`${d.nombre}\nDNI/NIE: ${d.dni}\n${d.direccion}\n${d.email}\n\nA: ${d.tienda}\n\nEn ${d.ciudad}, a ${today()}\n\nAsunto: Ejercicio del derecho de desistimiento. Pedido nº ${d.pedido}\n\nMuy señores míos:\n\nPor la presente les comunico que desisto del contrato de compraventa del siguiente bien: ${d.producto}, correspondiente al pedido nº ${d.pedido}, recibido el ${d.recibido}.\n\nEjerzo este derecho dentro del plazo de catorce días naturales que establece el artículo 104 del Real Decreto Legislativo 1/2007, sin necesidad de justificar mi decisión.\n\nDe acuerdo con el artículo 107 de dicha norma, les solicito el reembolso de ${d.importe?d.importe+' euros':'[importe]'}, incluidos los gastos de envío iniciales, en un plazo máximo de catorce días naturales desde la fecha de esta comunicación, utilizando el mismo medio de pago empleado en la compra.\n\nLes ruego que me indiquen cómo y dónde devolver el producto.\n\nAtentamente,\n\n\n${d.nombre}`,
+  steps:['Envíala por email a la tienda dentro de los 14 días y guarda el envío.','Devuelve el producto en otros 14 días como máximo. Salvo que la tienda diga lo contrario, el coste de devolución puede correr de tu cuenta.','Si no te reembolsan, pide la hoja de reclamaciones o reclama en la OMIC.']},
+ renuncia:{tab:'Renuncia al trabajo',title:'Baja voluntaria',law:'Estatuto de los Trabajadores, art. 49.1.d',
+  fields:[
+   {id:'empresa',label:'Empresa',ph:'Distribuciones Levante S.L.'},
+   {id:'puesto',label:'Tu puesto',ph:'Administrativo/a',half:true},
+   {id:'ultimo',label:'Último día de trabajo',type:'date',half:true},
+   {id:'preaviso',label:'Días de preaviso',type:'number',ph:'15',half:true,small:'Lo fija tu convenio; suele ser 15'},
+   ...common
+  ],
+  calc:d=>({eur:null,txt:'Preaviso: '+(d.preaviso||'15')+' días. Sin él, la empresa puede descontarte esos días del finiquito.'}),
+  letter:d=>`${d.nombre}\nDNI/NIE: ${d.dni}\n${d.direccion}\n${d.email}\n\nA la atención del Departamento de Recursos Humanos de ${d.empresa}\n\nEn ${d.ciudad}, a ${today()}\n\nAsunto: Comunicación de baja voluntaria\n\nEstimados señores:\n\nPor la presente les comunico mi decisión de causar baja voluntaria en la empresa, donde ocupo el puesto de ${d.puesto}, conforme al artículo 49.1.d del Estatuto de los Trabajadores.\n\nRespetando el preaviso de ${d.preaviso||'15'} días establecido, mi último día de trabajo será el ${d.ultimo}.\n\nLes ruego que preparen la liquidación y el finiquito correspondientes, con las partes proporcionales de pagas extraordinarias y las vacaciones devengadas y no disfrutadas, así como el certificado de empresa.\n\nAgradezco la oportunidad profesional que me han brindado.\n\nAtentamente,\n\n\n${d.nombre}\n\n\nRecibí (firma y fecha de la empresa):`,
+  steps:['Imprime dos copias y pide que firmen y fechen tu copia como recibida.','Si no quieren firmarla, envíala por burofax o por email con acuse.','Al firmar el finiquito puedes añadir «no conforme» si no estás de acuerdo con las cantidades.','La baja voluntaria no da derecho a paro, salvo excepciones.']}
+};
+const KEY='cartalista:v1';
+let store={};try{store=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+let cur=(location.hash||'').slice(1); if(!T[cur]) cur='vuelo';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const fmtDate=v=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return v;const [y,m,d]=v.split('-');return new Date(+y,m-1,+d).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'})};
+
+function tabs(){$('#tabs').innerHTML=Object.entries(T).map(([k,t])=>`<button type="button" class="tab" role="tab" aria-selected="${k===cur}" data-k="${k}">${t.tab}</button>`).join('');}
+function field(f){const v=store[f.id]??'';const id='f-'+f.id;
+ if(f.type==='select')return `<label for="${id}">${f.label}<select id="${id}" data-id="${f.id}">${f.opts.map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('')}</select></label>`;
+ if(f.type==='check')return `<label class="check" for="${id}"><input type="checkbox" id="${id}" data-id="${f.id}"${v?' checked':''}>${f.label}</label>`;
+ return `<label for="${id}">${f.label}${f.small?` <small>${f.small}</small>`:''}<input id="${id}" data-id="${f.id}" type="${f.type||'text'}" placeholder="${esc(f.ph||'')}" value="${esc(v)}"${f.type==='number'?' inputmode="decimal" min="0" step="any"':''}></label>`;}
+function form(){const t=T[cur];let h=`<h2>${t.title}</h2><p class="law">${t.law}</p><div class="result" id="res"></div>`;
+ const fs=t.fields;for(let i=0;i<fs.length;i++){const f=fs[i];
+  if(f.half&&fs[i+1]&&fs[i+1].half){h+=`<div class="row">${field(f)}${field(fs[i+1])}</div>`;i++}else h+=field(f);}
+ $('#form').innerHTML=h;}
+function data(){const t=T[cur],d={};t.fields.forEach(f=>{const v=store[f.id];d[f.id]=f.type==='check'?!!v:(v??'')});
+ if(cur==='vuelo'&&!d.tipo)d.tipo='Retraso de llegada';return d;}
+function render(){const t=T[cur],d=data(),c=t.calc(d);
+ $('#res').innerHTML=c.eur===null?`<span>${c.txt}</span>`:`<b>${c.eur?c.eur.toLocaleString('es-ES')+' €':'—'}</b><span>${c.txt}</span>`;
+ const shown={};const miss=[];
+ t.fields.forEach(f=>{let v=d[f.id];if(f.type==='check')return;if(v===''){miss.push(f.label);shown[f.id]='\u0000'+f.label+'\u0001'}else shown[f.id]=f.type==='date'?fmtDate(v):v});
+ if(cur==='vuelo')shown.intra=d.intra;
+ const txt=t.letter(shown,c);
+ $('#sheet').innerHTML=esc(txt).replace(/\u0000([^\u0001]*)\u0001/g,'<span class="ph">[$1]</span>');
+ $('#hint').textContent=miss.length?`Faltan ${miss.length} dato${miss.length>1?'s':''}: los huecos en amarillo.`:'La carta está completa. Cópiala y envíala.';
+ $('#steps').innerHTML=t.steps.map(s=>`<li>${esc(s)}</li>`).join('');}
+function plain(){const t=T[cur],d=data(),c=t.calc(d),s={};t.fields.forEach(f=>{const v=d[f.id];s[f.id]=f.type==='check'?v:(v===''?'['+f.label+']':(f.type==='date'?fmtDate(v):v))});return t.letter(s,c);}
+function go(k){cur=k;try{history.replaceState(null,'','#'+k)}catch(e){location.hash=k}tabs();form();render();}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)go(b.dataset.k)});
+$('#form').addEventListener('input',e=>{const el=e.target;if(!el.dataset.id)return;store[el.dataset.id]=el.type==='checkbox'?el.checked:el.value;save();render();});
+$('#form').addEventListener('submit',e=>e.preventDefault());
+$('#copy').addEventListener('click',()=>{const txt=plain();const ok=()=>{$('#toast').textContent='Carta copiada. Pégala en tu email o en un documento.'};
+ navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(txt).then(ok).catch(sel):sel();
+ function sel(){const r=document.createRange();r.selectNodeContents($('#sheet'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('#toast').textContent='Carta seleccionada. Pulsa Ctrl+C (o mantén pulsado en el móvil) para copiarla.'}});
+$('#reset').addEventListener('click',()=>{store={};save();form();render();$('#toast').textContent='Datos borrados de este navegador.'});
+addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(T[k]&&k!==cur)go(k)});
+if(!Object.keys(store).length){Object.assign(store,{aerolinea:'Vueling Airlines S.A.',vuelo:'VY1234',fecha:'2026-11-14',origen:'Barcelona (BCN)',destino:'Ámsterdam (AMS)',km:'1240',horas:'4',intra:true})}
+tabs();form();render();
+})();
+</script>
+
+</html>
